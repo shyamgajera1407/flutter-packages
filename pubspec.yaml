@@ -26,11 +26,13 @@ dependencies:
   get_it: ^9.3.0
   hive_ce: ^2.25.0
   hive_ce_flutter: ^2.6.2
+  image_cropper: ^14.0.0
   image_picker: ^1.2.4
   permission_handler: ^13.1.1
   pretty_dio_logger: ^1.4.0
   slang: ^4.19.4
   slang_flutter: ^4.19.0
+  top_snackbar_flutter: ^3.5.0
   webview_flutter: ^4.14.1
 
 dev_dependencies:

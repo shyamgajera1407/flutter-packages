@@ -91,6 +91,18 @@ class HomeScreen extends StatelessWidget {
       icon: Icons.perm_device_information_outlined,
       route: DeviceInfoRoute(),
     ),
+    _PackageDemoItem(
+      title: 'top_snackbar_flutter',
+      subtitle: 'Show Success, Info & Error top snackbars',
+      icon: Icons.notifications_active_outlined,
+      route: TopSnackBarRoute(),
+    ),
+    _PackageDemoItem(
+      title: 'image_cropper',
+      subtitle: 'Pick image from Gallery, crop & save',
+      icon: Icons.crop_outlined,
+      route: ImageCropRoute(),
+    ),
   ];
 
   @override

@@ -257,8 +257,31 @@ void main() {
         await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
         expect(find.byType(HomeScreen), findsOneWidget);
+
+        await tester.scrollUntilVisible(find.text('device_info_plus'), 200);
+        expect(find.text('permission_handler'), findsOneWidget);
+        expect(find.text('device_info_plus'), findsOneWidget);
       },
     );
+
+    testWidgets('TopSnackBarPage displays Success top snackbar', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: TopSnackBarPage()),
+      );
+
+      await tester.tap(find.text('Show Success Top SnackBar'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(
+        find.text('Success! Operation completed.'),
+        findsOneWidget,
+      );
+
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pumpAndSettle();
+    });
   });
 
   group('dio + pretty_dio_logger', () {
@@ -563,6 +586,37 @@ void main() {
       expect(find.text('Pixel 9'), findsOneWidget);
       expect(find.text('brand'), findsOneWidget);
       expect(find.text('Google'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+
+  group('image_cropper pick, crop & save', () {
+    testWidgets('picks, crops, and saves gallery image', (tester) async {
+      final cubit = ImageCropCubit(
+        pickGalleryImage: () async => '/tmp/picked.jpg',
+        cropImage: (_) async => '/tmp/cropped.jpg',
+        saveImage: (_) async => '/tmp/saved_cropped.jpg',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<ImageCropCubit>.value(
+            value: cubit,
+            child: const ImageCropPage(),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Pick & Crop'));
+      await tester.pumpAndSettle();
+      expect(find.text('Cropped Image'), findsOneWidget);
+      expect(find.text('/tmp/cropped.jpg'), findsOneWidget);
+
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Saved to: /tmp/saved_cropped.jpg'), findsOneWidget);
+      expect(find.text('/tmp/saved_cropped.jpg'), findsOneWidget);
 
       await cubit.close();
     });

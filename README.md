@@ -87,6 +87,11 @@ lib/
     ├── repository/hive_task_repository.dart
     ├── cubit/                        # HiveTaskCubit & HiveTaskState
     └── view/hive_task_page.dart      # Task title add, view (id + title), edit & delete
+└── image_cropper/
+    ├── README.md                     # Overview of image_cropper pick, crop & save
+    ├── image_cropper.dart            # Module barrel export
+    ├── cubit/                        # ImageCropCubit & ImageCropState
+    └── view/image_crop_page.dart     # Pick & Crop, Save & preview UI
 └── permission_handler/
     ├── README.md                     # Overview of Camera & Gallery permissions
     ├── permission_handler.dart       # Module barrel export
@@ -102,6 +107,10 @@ lib/
     ├── i18n/                         # en.i18n.json, gu.i18n.json, hi.i18n.json
     ├── generated/strings.g.dart      # Generated type-safe translations
     └── view/slang_page.dart          # Translated texts + 3 language buttons
+└── top_snackbar_flutter/
+    ├── README.md                     # Overview of top_snackbar_flutter demo
+    ├── top_snackbar_flutter.dart     # Module barrel export
+    └── view/top_snackbar_page.dart   # Success, Info & Error top snackbar triggers
 └── webview_flutter/
     ├── README.md                     # Overview of WebView search & browser module
     ├── webview_flutter.dart          # Module barrel export
@@ -125,9 +134,11 @@ lib/
 - [flutter_spinkit/README.md](lib/flutter_spinkit/README.md) — `flutter_spinkit` 5 loading animations
 - [get_it/README.md](lib/get_it/README.md) — `get_it` dependency injection setup
 - [hive_ce/README.md](lib/hive_ce/README.md) — `hive_ce` local task CRUD (`id` + `title`)
+- [image_cropper/README.md](lib/image_cropper/README.md) — `image_cropper` pick, crop & save image
 - [permission_handler/README.md](lib/permission_handler/README.md) — `permission_handler` Camera & Gallery permissions
 - [routes/README.md](lib/routes/README.md) — `auto_route` centralized navigation
 - [slang/README.md](lib/slang/README.md) — `slang` English, Gujarati & Hindi translations
+- [top_snackbar_flutter/README.md](lib/top_snackbar_flutter/README.md) — `top_snackbar_flutter` top snackbar demo
 - [webview_flutter/README.md](lib/webview_flutter/README.md) — `webview_flutter` search & browser module
 
 ## Run & Test

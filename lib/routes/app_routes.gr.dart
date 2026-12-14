@@ -107,6 +107,22 @@ class HomeRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [ImageCropPage]
+class ImageCropRoute extends PageRouteInfo<void> {
+  const ImageCropRoute({List<PageRouteInfo>? children})
+    : super(ImageCropRoute.name, initialChildren: children);
+
+  static const String name = 'ImageCropRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const ImageCropPage();
+    },
+  );
+}
+
+/// generated route for
 /// [PermissionPage]
 class PermissionRoute extends PageRouteInfo<void> {
   const PermissionRoute({List<PageRouteInfo>? children})
@@ -166,6 +182,22 @@ class TaskBlocRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const TaskBlocPage();
+    },
+  );
+}
+
+/// generated route for
+/// [TopSnackBarPage]
+class TopSnackBarRoute extends PageRouteInfo<void> {
+  const TopSnackBarRoute({List<PageRouteInfo>? children})
+    : super(TopSnackBarRoute.name, initialChildren: children);
+
+  static const String name = 'TopSnackBarRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const TopSnackBarPage();
     },
   );
 }
