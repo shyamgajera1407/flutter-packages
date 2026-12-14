@@ -123,6 +123,22 @@ class ImageCropRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [LottiePage]
+class LottieRoute extends PageRouteInfo<void> {
+  const LottieRoute({List<PageRouteInfo>? children})
+    : super(LottieRoute.name, initialChildren: children);
+
+  static const String name = 'LottieRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const LottiePage();
+    },
+  );
+}
+
+/// generated route for
 /// [PermissionPage]
 class PermissionRoute extends PageRouteInfo<void> {
   const PermissionRoute({List<PageRouteInfo>? children})

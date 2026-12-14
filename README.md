@@ -6,6 +6,7 @@ An open-source Flutter **MVVM + `flutter_bloc` + `get_it` + `webview_flutter`** 
 
 ```text
 slang.yaml                            # Slang i18n configuration
+assets/animations/demo_animation.json # Local Lottie animation asset
 melos_apps/
 ├── README.md                         # Overview of Melos-managed apps
 ├── admin_app/
@@ -92,6 +93,10 @@ lib/
     ├── image_cropper.dart            # Module barrel export
     ├── cubit/                        # ImageCropCubit & ImageCropState
     └── view/image_crop_page.dart     # Pick & Crop, Save & preview UI
+└── lottie/
+    ├── README.md                     # Overview of lottie local JSON animation
+    ├── lottie.dart                   # Module barrel export
+    └── view/lottie_page.dart         # AnimationController + playback controls
 └── permission_handler/
     ├── README.md                     # Overview of Camera & Gallery permissions
     ├── permission_handler.dart       # Module barrel export
@@ -135,6 +140,7 @@ lib/
 - [get_it/README.md](lib/get_it/README.md) — `get_it` dependency injection setup
 - [hive_ce/README.md](lib/hive_ce/README.md) — `hive_ce` local task CRUD (`id` + `title`)
 - [image_cropper/README.md](lib/image_cropper/README.md) — `image_cropper` pick, crop & save image
+- [lottie/README.md](lib/lottie/README.md) — `lottie` local JSON animation demo
 - [permission_handler/README.md](lib/permission_handler/README.md) — `permission_handler` Camera & Gallery permissions
 - [routes/README.md](lib/routes/README.md) — `auto_route` centralized navigation
 - [slang/README.md](lib/slang/README.md) — `slang` English, Gujarati & Hindi translations

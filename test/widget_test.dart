@@ -621,4 +621,22 @@ void main() {
       await cubit.close();
     });
   });
+
+  group('lottie animation', () {
+    testWidgets('renders LottiePage and toggles Play/Pause', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: LottiePage()),
+      );
+      await tester.pump();
+
+      expect(find.text('Lottie Animation'), findsOneWidget);
+      expect(find.text('Pause'), findsOneWidget);
+      expect(find.text('Restart'), findsOneWidget);
+      expect(find.text('1.0x'), findsOneWidget);
+
+      await tester.tap(find.text('Pause'));
+      await tester.pump();
+      expect(find.text('Play'), findsOneWidget);
+    });
+  });
 }

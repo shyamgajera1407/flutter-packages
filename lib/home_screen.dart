@@ -103,6 +103,12 @@ class HomeScreen extends StatelessWidget {
       icon: Icons.crop_outlined,
       route: ImageCropRoute(),
     ),
+    _PackageDemoItem(
+      title: 'lottie',
+      subtitle: 'Local JSON animation with playback controls',
+      icon: Icons.animation_outlined,
+      route: LottieRoute(),
+    ),
   ];
 
   @override

@@ -28,6 +28,7 @@ dependencies:
   hive_ce_flutter: ^2.6.2
   image_cropper: ^14.0.0
   image_picker: ^1.2.4
+  lottie: ^3.8.2
   permission_handler: ^13.1.1
   pretty_dio_logger: ^1.4.0
   slang: ^4.19.4
@@ -51,3 +52,5 @@ melos:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/animations/
