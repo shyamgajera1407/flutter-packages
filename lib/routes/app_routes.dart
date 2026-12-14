@@ -1,0 +1,35 @@
+import 'package:auto_route/auto_route.dart';
+
+import '../connectivity_plus/connectivity_plus.dart';
+import '../device_info_plus/device_info_plus.dart';
+import '../dio/dio.dart';
+import '../firebase/firebase.dart';
+import '../flutter_bloc/flutter_bloc.dart';
+import '../flutter_spinkit/flutter_spinkit.dart';
+import '../hive_ce/hive_ce.dart';
+import '../home_screen.dart';
+import '../permission_handler/permission_handler.dart';
+import '../slang/slang.dart';
+import '../webview_flutter/webview_flutter.dart';
+
+part 'app_routes.gr.dart';
+
+/// Application router managing navigation across all package demo screens.
+@AutoRouterConfig(replaceInRouteName: 'Screen|Page,Route')
+class AppRouter extends RootStackRouter {
+  @override
+  List<AutoRoute> get routes => [
+    AutoRoute(page: HomeRoute.page, initial: true),
+    AutoRoute(page: TaskBlocRoute.page),
+    AutoRoute(page: CounterCubitRoute.page),
+    AutoRoute(page: WebViewRoute.page),
+    AutoRoute(page: UserApiRoute.page),
+    AutoRoute(page: HiveTaskRoute.page),
+    AutoRoute(page: SlangRoute.page),
+    AutoRoute(page: ConnectivityRoute.page),
+    AutoRoute(page: SpinKitRoute.page),
+    AutoRoute(page: FirebaseDemoRoute.page),
+    AutoRoute(page: PermissionRoute.page),
+    AutoRoute(page: DeviceInfoRoute.page),
+  ];
+}

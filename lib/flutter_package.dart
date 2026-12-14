@@ -1,0 +1,15 @@
+/// Barrel export exposing the modular MVVM + BLoC/Cubit + GetIt + WebView + Dio + Hive CE + Slang + Connectivity + AutoRoute + SpinKit + Firebase + PermissionHandler + DeviceInfo packages.
+library;
+
+export 'connectivity_plus/connectivity_plus.dart';
+export 'device_info_plus/device_info_plus.dart';
+export 'dio/dio.dart';
+export 'firebase/firebase.dart';
+export 'flutter_bloc/flutter_bloc.dart';
+export 'flutter_spinkit/flutter_spinkit.dart';
+export 'get_it/get_it.dart';
+export 'hive_ce/hive_ce.dart';
+export 'permission_handler/permission_handler.dart';
+export 'routes/app_routes.dart';
+export 'slang/slang.dart';
+export 'webview_flutter/webview_flutter.dart';

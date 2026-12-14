@@ -1,0 +1,570 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_package/app.dart';
+import 'package:flutter_package/flutter_package.dart';
+import 'package:flutter_package/home_screen.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+
+class _FailingTaskRepository implements TaskRepository {
+  @override
+  Future<List<TaskItem>> fetchTasks() async => throw Exception('Network error');
+
+  @override
+  Future<TaskItem> addTask(String title) async => throw Exception('Add error');
+
+  @override
+  Future<TaskItem> toggleTask(String id) async =>
+      throw Exception('Toggle error');
+
+  @override
+  Future<void> deleteTask(String id) async => throw Exception('Delete error');
+}
+
+class _FakeUserAdapter implements HttpClientAdapter {
+  _FakeUserAdapter(this.payload);
+
+  final Map<String, dynamic> payload;
+
+  @override
+  void close({bool force = false}) {}
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    return ResponseBody.fromString(
+      jsonEncode(payload),
+      200,
+      headers: {
+        Headers.contentTypeHeader: ['application/json'],
+      },
+    );
+  }
+}
+
+void main() {
+  tearDown(() async {
+    await resetServiceLocator();
+  });
+
+  group('CounterCubit', () {
+    test('increments, decrements, updates step, and resets', () {
+      final cubit = CounterCubit();
+      expect(cubit.state, const CounterState(count: 0, step: 1, history: [0]));
+
+      cubit.increment();
+      expect(cubit.state.count, 1);
+
+      cubit.setStep(5);
+      cubit.increment();
+      expect(cubit.state.count, 6);
+
+      cubit.decrement();
+      expect(cubit.state.count, 1);
+      expect(cubit.state.history, [0, 1, 6, 1]);
+
+      cubit.reset();
+      expect(cubit.state, const CounterState(count: 0, step: 5, history: [0]));
+
+      cubit.close();
+    });
+  });
+
+  group('TaskBloc', () {
+    test('loads, adds, toggles, filters, and deletes tasks', () async {
+      await setupServiceLocator(
+        taskRepository: InMemoryTaskRepository(
+          initialTasks: const [
+            TaskItem(id: '1', title: 'Initial task'),
+          ],
+        ),
+      );
+      final bloc = sl<TaskBloc>();
+
+      bloc.add(const TasksStarted());
+      await expectLater(
+        bloc.stream,
+        emitsThrough(
+          isA<TaskState>()
+              .having((s) => s.status, 'status', TaskStatus.loaded)
+              .having((s) => s.tasks.length, 'tasks.length', 1),
+        ),
+      );
+
+      bloc.add(const TaskAdded('Write BLoC tests'));
+      await expectLater(
+        bloc.stream,
+        emitsThrough(
+          isA<TaskState>().having((s) => s.tasks.length, 'tasks.length', 2),
+        ),
+      );
+
+      final addedId = bloc.state.tasks.first.id;
+      bloc.add(TaskToggled(addedId));
+      await expectLater(
+        bloc.stream,
+        emitsThrough(
+          isA<TaskState>().having((s) => s.completedCount, 'completedCount', 1),
+        ),
+      );
+
+      bloc.add(const TaskFilterChanged(TaskFilter.completed));
+      await expectLater(
+        bloc.stream,
+        emitsThrough(
+          isA<TaskState>()
+              .having((s) => s.filter, 'filter', TaskFilter.completed)
+              .having((s) => s.filteredTasks.length, 'filteredTasks.length', 1),
+        ),
+      );
+
+      bloc.add(TaskDeleted(addedId));
+      await expectLater(
+        bloc.stream,
+        emitsThrough(
+          isA<TaskState>().having((s) => s.tasks.length, 'tasks.length', 1),
+        ),
+      );
+
+      await bloc.close();
+    });
+
+    test('emits failure state when repository throws', () async {
+      final bloc = TaskBloc(repository: _FailingTaskRepository());
+      bloc.add(const TasksStarted());
+
+      await expectLater(
+        bloc.stream,
+        emitsThrough(
+          isA<TaskState>()
+              .having((s) => s.status, 'status', TaskStatus.failure)
+              .having((s) => s.errorMessage, 'errorMessage', isNotNull),
+        ),
+      );
+
+      await bloc.close();
+    });
+  });
+
+  group('get_it service locator', () {
+    test('resolves singletons and factories cleanly', () async {
+      await setupServiceLocator();
+
+      expect(sl<AppInfoService>().architecture, contains('get_it'));
+      expect(identical(sl<TaskRepository>(), sl<TaskRepository>()), isTrue);
+      expect(identical(sl<ThemeCubit>(), sl<ThemeCubit>()), isTrue);
+
+      final firstBloc = sl<TaskBloc>();
+      final secondBloc = sl<TaskBloc>();
+      expect(identical(firstBloc, secondBloc), isFalse);
+      expect(sl<WebViewCubit>().state.url, 'https://flutter.dev');
+
+      await firstBloc.close();
+      await secondBloc.close();
+    });
+  });
+
+  group('WebViewCubit', () {
+    test('normalizes URLs and search queries', () {
+      expect(
+        WebViewCubit.normalizeInput('https://dart.dev'),
+        'https://dart.dev',
+      );
+      expect(WebViewCubit.normalizeInput('pub.dev'), 'https://pub.dev');
+      expect(
+        WebViewCubit.normalizeInput('flutter bloc'),
+        'https://www.google.com/search?q=flutter+bloc',
+      );
+    });
+
+    test('updates state on submit, progress, and page finished', () {
+      final cubit = WebViewCubit();
+      final url = cubit.submitUrl('pub.dev');
+      expect(url, 'https://pub.dev');
+      expect(cubit.state.url, 'https://pub.dev');
+      expect(cubit.state.isLoading, isTrue);
+
+      cubit.updateProgress(60);
+      expect(cubit.state.progress, 60);
+
+      cubit.onPageFinished(
+        url: 'https://pub.dev/',
+        canGoBack: true,
+        canGoForward: false,
+      );
+      expect(cubit.state.isLoading, isFalse);
+      expect(cubit.state.progress, 100);
+      expect(cubit.state.canGoBack, isTrue);
+
+      cubit.close();
+    });
+  });
+
+  group('FlutterPackageApp widget tests', () {
+    testWidgets(
+      'HomeScreen navigates to package screens and returns back',
+      (tester) async {
+        await setupServiceLocator();
+
+        await tester.pumpWidget(const FlutterPackageApp());
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(find.byType(HomeScreen), findsOneWidget);
+        expect(find.text('flutter_bloc (BLoC)'), findsOneWidget);
+        expect(find.text('flutter_bloc (Cubit)'), findsOneWidget);
+        expect(find.text('webview_flutter'), findsOneWidget);
+        expect(find.text('dio + pretty_dio_logger'), findsOneWidget);
+        expect(find.text('hive_ce'), findsOneWidget);
+
+        // Navigate to webview_flutter screen.
+        await tester.tap(find.text('webview_flutter'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(WebViewPage), findsOneWidget);
+        await tester.enterText(find.byType(TextField), 'pub.dev');
+        await tester.tap(find.text('Go'));
+        await tester.pump();
+
+        final context = tester.element(find.byType(WebViewPage));
+        expect(context.read<WebViewCubit>().state.url, 'https://pub.dev');
+        expect(context.read<TaskBloc>().state.status, TaskStatus.loaded);
+
+        await tester.tap(find.text('Flutter Docs'));
+        await tester.pump();
+        expect(
+          context.read<WebViewCubit>().state.url,
+          'https://docs.flutter.dev',
+        );
+
+        await tester.tap(find.text('Dart Docs'));
+        await tester.pump();
+        expect(
+          context.read<WebViewCubit>().state.url,
+          'https://dart.dev/guides',
+        );
+
+        // Navigate back to HomeScreen.
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+        expect(find.byType(HomeScreen), findsOneWidget);
+      },
+    );
+  });
+
+  group('dio + pretty_dio_logger', () {
+    const sampleUserJson = <String, dynamic>{
+      'address': {
+        'geolocation': {'lat': '40.3467', 'long': '-40.1310'},
+        'city': 'san Antonio',
+        'street': 'adams St',
+        'number': 245,
+        'zipcode': '80796-1234',
+      },
+      'id': 5,
+      'email': 'derek@gmail.com',
+      'username': 'derek',
+      'password': 'jklg*_56',
+      'name': {'firstname': 'derek', 'lastname': 'powell'},
+      'phone': '1-956-001-1945',
+      '__v': 0,
+    };
+
+    test('DioClient attaches PrettyDioLogger interceptor', () {
+      final client = DioClient();
+      expect(client.dio.interceptors.any((i) => i is PrettyDioLogger), isTrue);
+    });
+
+    test('UserApiService and UserCubit fetch and parse user 5', () async {
+      final client = DioClient(
+        enableLogging: false,
+        httpClientAdapter: _FakeUserAdapter(sampleUserJson),
+      );
+      final cubit = UserCubit(UserApiService(client));
+
+      await cubit.fetchUser(userId: 5);
+
+      expect(cubit.state.status, UserStatus.loaded);
+      final user = cubit.state.user!;
+      expect(user.id, 5);
+      expect(user.email, 'derek@gmail.com');
+      expect(user.username, 'derek');
+      expect(user.name.fullName, 'derek powell');
+      expect(user.address.city, 'san Antonio');
+      expect(user.address.number, 245);
+      expect(user.address.geolocation.lat, '40.3467');
+      expect(user.address.geolocation.long, '-40.1310');
+
+      await cubit.close();
+    });
+  });
+
+  group('hive_ce task CRUD', () {
+    late Directory tempDir;
+    late HiveTaskRepository repository;
+    late HiveTaskCubit cubit;
+
+    setUp(() async {
+      tempDir = await Directory.systemTemp.createTemp('hive_ce_test_');
+      repository = HiveTaskRepository();
+      cubit = HiveTaskCubit(repository);
+      await cubit.loadTasks(storagePath: tempDir.path);
+    });
+
+    tearDown(() async {
+      await cubit.close();
+      await repository.close();
+      if (await tempDir.exists()) {
+        await tempDir.delete(recursive: true);
+      }
+    });
+
+    test('creates, reads, updates, and deletes tasks with id and title', () async {
+      expect(cubit.state.status, HiveTaskStatus.loaded);
+      expect(cubit.state.tasks, isEmpty);
+
+      await cubit.addTask('Buy milk');
+      expect(cubit.state.tasks.length, 1);
+      final created = cubit.state.tasks.first;
+      expect(created.id, 0);
+      expect(created.title, 'Buy milk');
+
+      await cubit.updateTask(created.id, 'Buy oat milk');
+      expect(cubit.state.tasks.first.id, created.id);
+      expect(cubit.state.tasks.first.title, 'Buy oat milk');
+
+      await cubit.deleteTask(created.id);
+      expect(cubit.state.tasks, isEmpty);
+    });
+
+    testWidgets('HiveTaskPage adds and displays id and title', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<HiveTaskCubit>.value(
+            value: cubit,
+            child: const HiveTaskPage(),
+          ),
+        ),
+      );
+
+      await tester.enterText(find.byType(TextField), 'Write Hive CE test');
+      await tester.runAsync(() async {
+        await tester.tap(find.text('Add'));
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      });
+      await tester.pumpAndSettle();
+
+      expect(find.text('#0'), findsOneWidget);
+      expect(find.text('Write Hive CE test'), findsOneWidget);
+
+      await tester.runAsync(() async {
+        await tester.tap(find.byTooltip('Delete task'));
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('Write Hive CE test'), findsNothing);
+    });
+  });
+
+  group('slang localization', () {
+    testWidgets('switches text between English, Gujarati, and Hindi', (
+      tester,
+    ) async {
+      await LocaleSettings.setLocale(AppLocale.en);
+      await setupServiceLocator();
+
+      await tester.pumpWidget(const FlutterPackageApp());
+      await tester.pump(const Duration(milliseconds: 300));
+
+      await tester.tap(find.text('slang'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SlangPage), findsOneWidget);
+      expect(find.text('Welcome to Flutter!'), findsOneWidget);
+
+      await tester.tap(find.text('ગુજરાતી'));
+      await tester.pumpAndSettle();
+      expect(find.text('ફ્લટરમાં આપનું સ્વાગત છે!'), findsOneWidget);
+
+      await tester.tap(find.text('हिन्दी'));
+      await tester.pumpAndSettle();
+      expect(find.text('फ़्लटर में आपका स्वागत है!'), findsOneWidget);
+
+      await tester.tap(find.text('English'));
+      await tester.pumpAndSettle();
+      expect(find.text('Welcome to Flutter!'), findsOneWidget);
+    });
+  });
+
+  group('connectivity_plus checker', () {
+    testWidgets('checks Wi-Fi and Bluetooth when icons are tapped', (
+      tester,
+    ) async {
+      final cubit = ConnectivityCubit(
+        checker: () async => [ConnectivityResult.wifi],
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<ConnectivityCubit>.value(
+            value: cubit,
+            child: const ConnectivityPage(),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Wi-Fi'));
+      await tester.pumpAndSettle();
+      expect(find.text('Wi-Fi is Connected'), findsOneWidget);
+
+      await tester.tap(find.text('Bluetooth'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bluetooth is Not Connected'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+
+  group('flutter_spinkit loaders', () {
+    testWidgets('renders all 5 SpinKit loaders', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: SpinKitPage()),
+      );
+
+      expect(find.text('SpinKitWave'), findsOneWidget);
+      expect(find.text('SpinKitFadingCircle'), findsOneWidget);
+      expect(find.text('SpinKitPulse'), findsOneWidget);
+      expect(find.text('SpinKitThreeBounce'), findsOneWidget);
+      expect(find.text('SpinKitDoubleBounce'), findsOneWidget);
+    });
+  });
+
+  group('firebase demo', () {
+    testWidgets('creates account, logs in, and adds demo Firestore data', (
+      tester,
+    ) async {
+      final cubit = FirebaseDemoCubit();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<FirebaseDemoCubit>.value(
+            value: cubit,
+            child: const FirebaseDemoPage(),
+          ),
+        ),
+      );
+
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), 'dev@example.com');
+      await tester.enterText(fields.at(1), 'secret123');
+      await tester.tap(find.text('Create Account'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Signed in as: dev@example.com'), findsOneWidget);
+
+      await tester.tap(find.text('Logout'));
+      await tester.pumpAndSettle();
+      expect(find.text('Create Account'), findsOneWidget);
+
+      await tester.enterText(fields.at(0), 'dev@example.com');
+      await tester.enterText(fields.at(1), 'secret123');
+      await tester.tap(find.text('Login'));
+      await tester.pumpAndSettle();
+      expect(find.text('Signed in as: dev@example.com'), findsOneWidget);
+
+      final firestoreFields = find.byType(TextField);
+      await tester.enterText(firestoreFields.at(0), 'First Note');
+      await tester.enterText(firestoreFields.at(1), 'Stored in demo mode');
+      await tester.tap(find.text('Add Data'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('First Note'), findsOneWidget);
+      expect(find.text('Stored in demo mode'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+
+  group('permission_handler Camera & Gallery', () {
+    testWidgets('requests camera/gallery permissions and displays picked photo', (
+      tester,
+    ) async {
+      final cubit = PermissionCubit(
+        requestPermission: (permission) async {
+          if (permission == Permission.camera) {
+            return PermissionStatus.granted;
+          }
+          return PermissionStatus.permanentlyDenied;
+        },
+        pickImage: (_) async => '/tmp/demo_photo.jpg',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<PermissionCubit>.value(
+            value: cubit,
+            child: const PermissionPage(),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Request Camera'));
+      await tester.pumpAndSettle();
+      expect(find.text('Camera permission: Granted'), findsOneWidget);
+
+      await tester.tap(find.text('Take Photo'));
+      await tester.pumpAndSettle();
+      expect(find.text('Photo captured from Camera'), findsOneWidget);
+      expect(find.text('Selected Photo'), findsOneWidget);
+      expect(find.text('/tmp/demo_photo.jpg'), findsOneWidget);
+
+      await tester.tap(find.text('Request Gallery'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Gallery permission: Permanently Denied'),
+        findsOneWidget,
+      );
+      expect(find.text('Open App Settings'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+
+  group('device_info_plus details', () {
+    testWidgets('loads and displays device properties', (tester) async {
+      final cubit = DeviceInfoCubit(
+        loader: () async => {
+          'model': 'Pixel 9',
+          'brand': 'Google',
+          'version.release': '15',
+        },
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<DeviceInfoCubit>.value(
+            value: cubit,
+            child: const DeviceInfoPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('model'), findsOneWidget);
+      expect(find.text('Pixel 9'), findsOneWidget);
+      expect(find.text('brand'), findsOneWidget);
+      expect(find.text('Google'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+}

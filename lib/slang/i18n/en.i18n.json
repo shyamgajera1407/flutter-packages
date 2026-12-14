@@ -1,0 +1,11 @@
+{
+  "pageTitle": "Slang Localization",
+  "greeting": "Welcome to Flutter!",
+  "subtitle": "Type-safe multi-language support with Slang.",
+  "description": "Tap any language button below to translate these texts immediately.",
+  "languages": {
+    "en": "English",
+    "gu": "Gujarati",
+    "hi": "Hindi"
+  }
+}

@@ -1,0 +1,14 @@
+name: flutter_package_workspace
+
+packages:
+  - melos_apps/*
+
+scripts:
+  analyze:
+    run: flutter analyze
+    description: Run flutter analyze across all Melos apps.
+  test:
+    run: flutter test
+    description: Run flutter test across Melos apps with tests.
+    packageFilters:
+      dirExists: test
