@@ -6,6 +6,7 @@ An open-source Flutter **MVVM + `flutter_bloc` + `get_it` + `webview_flutter`** 
 
 ```text
 slang.yaml                            # Slang i18n configuration
+assets/animations/demo_animation.json # Local Lottie animation asset
 melos_apps/
 ├── README.md                         # Overview of Melos-managed apps
 ├── admin_app/
@@ -40,6 +41,8 @@ lib/
 │   ├── models/fake_user_model.dart   # Equatable models for FakeStoreAPI user
 │   ├── service/user_api_service.dart # GET /users/5 endpoint
 │   └── cubit/                        # UserCubit & UserState
+├── envied/
+│   └── README.md                     # How to use envied for .env secrets (docs only)
 ├── firebase/
 │   ├── README.md                     # Overview of firebase_auth & cloud_firestore demo
 │   ├── firebase.dart                 # Module barrel export
@@ -87,6 +90,15 @@ lib/
     ├── repository/hive_task_repository.dart
     ├── cubit/                        # HiveTaskCubit & HiveTaskState
     └── view/hive_task_page.dart      # Task title add, view (id + title), edit & delete
+└── image_cropper/
+    ├── README.md                     # Overview of image_cropper pick, crop & save
+    ├── image_cropper.dart            # Module barrel export
+    ├── cubit/                        # ImageCropCubit & ImageCropState
+    └── view/image_crop_page.dart     # Pick & Crop, Save & preview UI
+└── lottie/
+    ├── README.md                     # Overview of lottie local JSON animation
+    ├── lottie.dart                   # Module barrel export
+    └── view/lottie_page.dart         # AnimationController + playback controls
 └── permission_handler/
     ├── README.md                     # Overview of Camera & Gallery permissions
     ├── permission_handler.dart       # Module barrel export
@@ -102,6 +114,15 @@ lib/
     ├── i18n/                         # en.i18n.json, gu.i18n.json, hi.i18n.json
     ├── generated/strings.g.dart      # Generated type-safe translations
     └── view/slang_page.dart          # Translated texts + 3 language buttons
+└── top_snackbar_flutter/
+    ├── README.md                     # Overview of top_snackbar_flutter demo
+    ├── top_snackbar_flutter.dart     # Module barrel export
+    └── view/top_snackbar_page.dart   # Success, Info & Error top snackbar triggers
+└── url_launcher/
+    ├── README.md                     # Overview of url_launcher external links
+    ├── url_launcher.dart             # Module barrel export
+    ├── cubit/                        # UrlLauncherCubit & UrlLauncherState
+    └── view/url_launcher_page.dart   # Email (demo@gmail.com), Phone, SMS & Maps
 └── webview_flutter/
     ├── README.md                     # Overview of WebView search & browser module
     ├── webview_flutter.dart          # Module barrel export
@@ -118,6 +139,7 @@ lib/
 - [connectivity_plus/README.md](lib/connectivity_plus/README.md) — `connectivity_plus` icon connectivity check
 - [device_info_plus/README.md](lib/device_info_plus/README.md) — `device_info_plus` device details
 - [dio/README.md](lib/dio/README.md) — `dio` + `pretty_dio_logger` API module
+- [envied/README.md](lib/envied/README.md) — `envied` `.env` secrets & obfuscation guide (docs only)
 - [firebase/README.md](lib/firebase/README.md) — `firebase_auth` & `cloud_firestore` demo
 - [flutter_bloc/README.md](lib/flutter_bloc/README.md) — `flutter_bloc` module overview
 - [flutter_bloc/bloc/README.md](lib/flutter_bloc/bloc/README.md) — `TaskBloc` MVVM flow
@@ -125,9 +147,13 @@ lib/
 - [flutter_spinkit/README.md](lib/flutter_spinkit/README.md) — `flutter_spinkit` 5 loading animations
 - [get_it/README.md](lib/get_it/README.md) — `get_it` dependency injection setup
 - [hive_ce/README.md](lib/hive_ce/README.md) — `hive_ce` local task CRUD (`id` + `title`)
+- [image_cropper/README.md](lib/image_cropper/README.md) — `image_cropper` pick, crop & save image
+- [lottie/README.md](lib/lottie/README.md) — `lottie` local JSON animation demo
 - [permission_handler/README.md](lib/permission_handler/README.md) — `permission_handler` Camera & Gallery permissions
 - [routes/README.md](lib/routes/README.md) — `auto_route` centralized navigation
 - [slang/README.md](lib/slang/README.md) — `slang` English, Gujarati & Hindi translations
+- [top_snackbar_flutter/README.md](lib/top_snackbar_flutter/README.md) — `top_snackbar_flutter` top snackbar demo
+- [url_launcher/README.md](lib/url_launcher/README.md) — `url_launcher` email, phone, SMS & external apps
 - [webview_flutter/README.md](lib/webview_flutter/README.md) — `webview_flutter` search & browser module
 
 ## Run & Test

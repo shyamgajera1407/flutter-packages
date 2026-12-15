@@ -8,8 +8,12 @@ import '../flutter_bloc/flutter_bloc.dart';
 import '../flutter_spinkit/flutter_spinkit.dart';
 import '../hive_ce/hive_ce.dart';
 import '../home_screen.dart';
+import '../image_cropper/image_cropper.dart';
+import '../lottie/lottie.dart';
 import '../permission_handler/permission_handler.dart';
 import '../slang/slang.dart';
+import '../top_snackbar_flutter/top_snackbar_flutter.dart';
+import '../url_launcher/url_launcher.dart';
 import '../webview_flutter/webview_flutter.dart';
 
 part 'app_routes.gr.dart';
@@ -31,5 +35,9 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: FirebaseDemoRoute.page),
     AutoRoute(page: PermissionRoute.page),
     AutoRoute(page: DeviceInfoRoute.page),
+    AutoRoute(page: TopSnackBarRoute.page),
+    AutoRoute(page: ImageCropRoute.page),
+    AutoRoute(page: LottieRoute.page),
+    AutoRoute(page: UrlLauncherRoute.page),
   ];
 }

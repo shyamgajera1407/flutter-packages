@@ -257,8 +257,41 @@ void main() {
         await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
         expect(find.byType(HomeScreen), findsOneWidget);
+
+        await tester.scrollUntilVisible(
+          find.text('device_info_plus'),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
+        expect(find.text('permission_handler'), findsOneWidget);
+        expect(find.text('device_info_plus'), findsOneWidget);
+
+        // Filter by category chip.
+        await tester.tap(find.widgetWithText(ChoiceChip, 'UI & i18n'));
+        await tester.pumpAndSettle();
+        expect(find.text('lottie'), findsOneWidget);
+        expect(find.text('device_info_plus'), findsNothing);
       },
     );
+
+    testWidgets('TopSnackBarPage displays Success top snackbar', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: TopSnackBarPage()),
+      );
+
+      await tester.tap(find.text('Show Success Top SnackBar'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(
+        find.text('Success! Operation completed.'),
+        findsOneWidget,
+      );
+
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pumpAndSettle();
+    });
   });
 
   group('dio + pretty_dio_logger', () {
@@ -385,6 +418,11 @@ void main() {
       await tester.pumpWidget(const FlutterPackageApp());
       await tester.pump(const Duration(milliseconds: 300));
 
+      await tester.scrollUntilVisible(
+        find.text('slang'),
+        150,
+        scrollable: find.byType(Scrollable).last,
+      );
       await tester.tap(find.text('slang'));
       await tester.pumpAndSettle();
 
@@ -406,11 +444,19 @@ void main() {
   });
 
   group('connectivity_plus checker', () {
-    testWidgets('checks Wi-Fi and Bluetooth when icons are tapped', (
+    testWidgets('checks Wi-Fi, shows Wi-Fi details, and checks Bluetooth', (
       tester,
     ) async {
       final cubit = ConnectivityCubit(
         checker: () async => [ConnectivityResult.wifi],
+        wifiLoader: () async => const WifiDetails(
+          name: 'Office_5G',
+          bssid: '00:11:22:33:44:55',
+          ip: '192.168.1.42',
+          gateway: '192.168.1.1',
+          submask: '255.255.255.0',
+          broadcast: '192.168.1.255',
+        ),
       );
 
       await tester.pumpWidget(
@@ -425,6 +471,10 @@ void main() {
       await tester.tap(find.text('Wi-Fi'));
       await tester.pumpAndSettle();
       expect(find.text('Wi-Fi is Connected'), findsOneWidget);
+      expect(find.text('Connected Wi-Fi Details'), findsOneWidget);
+      expect(find.text('Office_5G'), findsOneWidget);
+      expect(find.text('192.168.1.42'), findsOneWidget);
+      expect(find.text('192.168.1.1'), findsOneWidget);
 
       await tester.tap(find.text('Bluetooth'));
       await tester.pumpAndSettle();
@@ -563,6 +613,92 @@ void main() {
       expect(find.text('Pixel 9'), findsOneWidget);
       expect(find.text('brand'), findsOneWidget);
       expect(find.text('Google'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+
+  group('image_cropper pick, crop & save', () {
+    testWidgets('picks, crops, and saves gallery image', (tester) async {
+      final cubit = ImageCropCubit(
+        pickGalleryImage: () async => '/tmp/picked.jpg',
+        cropImage: (_) async => '/tmp/cropped.jpg',
+        saveImage: (_) async => '/tmp/saved_cropped.jpg',
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<ImageCropCubit>.value(
+            value: cubit,
+            child: const ImageCropPage(),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Pick & Crop'));
+      await tester.pumpAndSettle();
+      expect(find.text('Cropped Image'), findsOneWidget);
+      expect(find.text('/tmp/cropped.jpg'), findsOneWidget);
+
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Saved to: /tmp/saved_cropped.jpg'), findsOneWidget);
+      expect(find.text('/tmp/saved_cropped.jpg'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+
+  group('lottie animation', () {
+    testWidgets('renders LottiePage and toggles Play/Pause', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(home: LottiePage()),
+      );
+      await tester.pump();
+
+      expect(find.text('Lottie Animation'), findsOneWidget);
+      expect(find.text('Pause'), findsOneWidget);
+      expect(find.text('Restart'), findsOneWidget);
+      expect(find.text('1.0x'), findsOneWidget);
+
+      await tester.tap(find.text('Pause'));
+      await tester.pump();
+      expect(find.text('Play'), findsOneWidget);
+    });
+  });
+
+  group('url_launcher external apps', () {
+    testWidgets('launches email demo@gmail.com and custom links', (
+      tester,
+    ) async {
+      final launchedUris = <Uri>[];
+      final cubit = UrlLauncherCubit(
+        launcher: (uri, mode) async {
+          launchedUris.add(uri);
+          return true;
+        },
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<UrlLauncherCubit>.value(
+            value: cubit,
+            child: const UrlLauncherPage(),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Send Email'));
+      await tester.pumpAndSettle();
+      expect(launchedUris.last.scheme, 'mailto');
+      expect(launchedUris.last.path, 'demo@gmail.com');
+      expect(find.text('Opened Send Email'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'pub.dev');
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      expect(launchedUris.last.toString(), 'https://pub.dev');
+      expect(find.text('Opened https://pub.dev'), findsOneWidget);
 
       await cubit.close();
     });

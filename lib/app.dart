@@ -34,6 +34,12 @@ class FlutterPackageApp extends StatelessWidget {
           BlocProvider<DeviceInfoCubit>(
             create: (_) => sl<DeviceInfoCubit>(),
           ),
+          BlocProvider<ImageCropCubit>(
+            create: (_) => sl<ImageCropCubit>(),
+          ),
+          BlocProvider<UrlLauncherCubit>(
+            create: (_) => sl<UrlLauncherCubit>(),
+          ),
         ],
         child: BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, themeMode) {
