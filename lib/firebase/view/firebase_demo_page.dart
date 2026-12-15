@@ -150,6 +150,7 @@ class _FirebaseDemoPageState extends State<FirebaseDemoPage> {
                                   title: _titleController.text,
                                   note: _noteController.text,
                                 );
+                                if (!mounted) return;
                                 _titleController.clear();
                                 _noteController.clear();
                               },
