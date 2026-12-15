@@ -703,4 +703,48 @@ void main() {
       await cubit.close();
     });
   });
+
+  group('flutter_local_notifications', () {
+    testWidgets('sends local notification and updates count', (tester) async {
+      String? sentTitle;
+      String? sentBody;
+      final cubit = NotificationCubit(
+        showNotification: ({
+          required int id,
+          required String title,
+          required String body,
+        }) async {
+          sentTitle = title;
+          sentBody = body;
+        },
+        cancelAll: () async {},
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<NotificationCubit>.value(
+            value: cubit,
+            child: const NotificationPage(),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Send Local Notification'));
+      await tester.pumpAndSettle();
+
+      expect(sentTitle, 'Hello Flutter');
+      expect(sentBody, 'This is a local notification demo.');
+      expect(find.text('Sent count: 1'), findsOneWidget);
+      expect(
+        find.text('Notification #1 shown: "Hello Flutter"'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Clear All Notifications'));
+      await tester.pumpAndSettle();
+      expect(find.text('Cleared all notifications.'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
 }

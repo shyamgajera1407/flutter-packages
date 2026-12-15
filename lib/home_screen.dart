@@ -170,6 +170,14 @@ class _HomeScreenState extends State<HomeScreen> {
       category: _DemoCategory.network,
       route: UrlLauncherRoute(),
     ),
+    _PackageDemoItem(
+      title: 'flutter_local_notifications',
+      subtitle: 'Local alerts + OneSignal push setup guide',
+      icon: Icons.notifications_outlined,
+      accentColor: Colors.redAccent,
+      category: _DemoCategory.device,
+      route: NotificationRoute(),
+    ),
   ];
 
   @override

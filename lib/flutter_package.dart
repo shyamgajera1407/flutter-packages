@@ -11,6 +11,7 @@ export 'get_it/get_it.dart';
 export 'hive_ce/hive_ce.dart';
 export 'image_cropper/image_cropper.dart';
 export 'lottie/lottie.dart';
+export 'notification/notification.dart';
 export 'permission_handler/permission_handler.dart';
 export 'routes/app_routes.dart';
 export 'slang/slang.dart';

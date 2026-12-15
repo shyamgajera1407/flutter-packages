@@ -95,6 +95,10 @@ lib/
     ├── image_cropper.dart            # Module barrel export
     ├── cubit/                        # ImageCropCubit & ImageCropState
     └── view/image_crop_page.dart     # Pick & Crop, Save & preview UI
+├── in_app_purchase/
+│   ├── README.md                     # Overview & Flutter usage guide (docs only)
+│   ├── ANDROID.md                    # Google Play Billing setup & testing
+│   └── IOS.md                        # Apple StoreKit setup & testing
 └── lottie/
     ├── README.md                     # Overview of lottie local JSON animation
     ├── lottie.dart                   # Module barrel export
@@ -148,6 +152,7 @@ lib/
 - [get_it/README.md](lib/get_it/README.md) — `get_it` dependency injection setup
 - [hive_ce/README.md](lib/hive_ce/README.md) — `hive_ce` local task CRUD (`id` + `title`)
 - [image_cropper/README.md](lib/image_cropper/README.md) — `image_cropper` pick, crop & save image
+- [in_app_purchase/README.md](lib/in_app_purchase/README.md) — `in_app_purchase` Android ([ANDROID.md](lib/in_app_purchase/ANDROID.md)) & iOS ([IOS.md](lib/in_app_purchase/IOS.md)) guides (docs only)
 - [lottie/README.md](lib/lottie/README.md) — `lottie` local JSON animation demo
 - [permission_handler/README.md](lib/permission_handler/README.md) — `permission_handler` Camera & Gallery permissions
 - [routes/README.md](lib/routes/README.md) — `auto_route` centralized navigation
