@@ -15,4 +15,5 @@ export 'permission_handler/permission_handler.dart';
 export 'routes/app_routes.dart';
 export 'slang/slang.dart';
 export 'top_snackbar_flutter/top_snackbar_flutter.dart';
+export 'url_launcher/url_launcher.dart';
 export 'webview_flutter/webview_flutter.dart';

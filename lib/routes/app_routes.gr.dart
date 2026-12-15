@@ -219,6 +219,22 @@ class TopSnackBarRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [UrlLauncherPage]
+class UrlLauncherRoute extends PageRouteInfo<void> {
+  const UrlLauncherRoute({List<PageRouteInfo>? children})
+    : super(UrlLauncherRoute.name, initialChildren: children);
+
+  static const String name = 'UrlLauncherRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const UrlLauncherPage();
+    },
+  );
+}
+
+/// generated route for
 /// [UserApiPage]
 class UserApiRoute extends PageRouteInfo<void> {
   const UserApiRoute({List<PageRouteInfo>? children})

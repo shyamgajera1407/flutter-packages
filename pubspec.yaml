@@ -29,11 +29,13 @@ dependencies:
   image_cropper: ^14.0.0
   image_picker: ^1.2.4
   lottie: ^3.8.2
+  network_info_plus: ^8.2.2
   permission_handler: ^13.1.1
   pretty_dio_logger: ^1.4.0
   slang: ^4.19.4
   slang_flutter: ^4.19.0
   top_snackbar_flutter: ^3.5.0
+  url_launcher: ^6.3.3
   webview_flutter: ^4.14.1
 
 dev_dependencies:

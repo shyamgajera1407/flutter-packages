@@ -41,6 +41,8 @@ lib/
 │   ├── models/fake_user_model.dart   # Equatable models for FakeStoreAPI user
 │   ├── service/user_api_service.dart # GET /users/5 endpoint
 │   └── cubit/                        # UserCubit & UserState
+├── envied/
+│   └── README.md                     # How to use envied for .env secrets (docs only)
 ├── firebase/
 │   ├── README.md                     # Overview of firebase_auth & cloud_firestore demo
 │   ├── firebase.dart                 # Module barrel export
@@ -116,6 +118,11 @@ lib/
     ├── README.md                     # Overview of top_snackbar_flutter demo
     ├── top_snackbar_flutter.dart     # Module barrel export
     └── view/top_snackbar_page.dart   # Success, Info & Error top snackbar triggers
+└── url_launcher/
+    ├── README.md                     # Overview of url_launcher external links
+    ├── url_launcher.dart             # Module barrel export
+    ├── cubit/                        # UrlLauncherCubit & UrlLauncherState
+    └── view/url_launcher_page.dart   # Email (demo@gmail.com), Phone, SMS & Maps
 └── webview_flutter/
     ├── README.md                     # Overview of WebView search & browser module
     ├── webview_flutter.dart          # Module barrel export
@@ -132,6 +139,7 @@ lib/
 - [connectivity_plus/README.md](lib/connectivity_plus/README.md) — `connectivity_plus` icon connectivity check
 - [device_info_plus/README.md](lib/device_info_plus/README.md) — `device_info_plus` device details
 - [dio/README.md](lib/dio/README.md) — `dio` + `pretty_dio_logger` API module
+- [envied/README.md](lib/envied/README.md) — `envied` `.env` secrets & obfuscation guide (docs only)
 - [firebase/README.md](lib/firebase/README.md) — `firebase_auth` & `cloud_firestore` demo
 - [flutter_bloc/README.md](lib/flutter_bloc/README.md) — `flutter_bloc` module overview
 - [flutter_bloc/bloc/README.md](lib/flutter_bloc/bloc/README.md) — `TaskBloc` MVVM flow
@@ -145,6 +153,7 @@ lib/
 - [routes/README.md](lib/routes/README.md) — `auto_route` centralized navigation
 - [slang/README.md](lib/slang/README.md) — `slang` English, Gujarati & Hindi translations
 - [top_snackbar_flutter/README.md](lib/top_snackbar_flutter/README.md) — `top_snackbar_flutter` top snackbar demo
+- [url_launcher/README.md](lib/url_launcher/README.md) — `url_launcher` email, phone, SMS & external apps
 - [webview_flutter/README.md](lib/webview_flutter/README.md) — `webview_flutter` search & browser module
 
 ## Run & Test

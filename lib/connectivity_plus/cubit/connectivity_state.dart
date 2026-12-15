@@ -1,12 +1,15 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
 
+import '../models/wifi_details.dart';
+
 /// Immutable state managed by [ConnectivityCubit].
 class ConnectivityState extends Equatable {
   /// Creates a [ConnectivityState].
   const ConnectivityState({
     this.results = const [],
     this.selectedTarget,
+    this.wifiDetails,
     this.isChecking = false,
     this.statusMessage = 'Tap an icon below to check connectivity.',
   });
@@ -16,6 +19,9 @@ class ConnectivityState extends Equatable {
 
   /// Optional specific [ConnectivityResult] tapped by the user.
   final ConnectivityResult? selectedTarget;
+
+  /// Connected Wi-Fi details when Wi-Fi is active.
+  final WifiDetails? wifiDetails;
 
   /// Whether a connectivity check is currently running.
   final bool isChecking;
@@ -31,6 +37,8 @@ class ConnectivityState extends Equatable {
     List<ConnectivityResult>? results,
     ConnectivityResult? selectedTarget,
     bool clearTarget = false,
+    WifiDetails? wifiDetails,
+    bool clearWifiDetails = false,
     bool? isChecking,
     String? statusMessage,
   }) {
@@ -39,6 +47,7 @@ class ConnectivityState extends Equatable {
       selectedTarget: clearTarget
           ? null
           : (selectedTarget ?? this.selectedTarget),
+      wifiDetails: clearWifiDetails ? null : (wifiDetails ?? this.wifiDetails),
       isChecking: isChecking ?? this.isChecking,
       statusMessage: statusMessage ?? this.statusMessage,
     );
@@ -48,6 +57,7 @@ class ConnectivityState extends Equatable {
   List<Object?> get props => [
     results,
     selectedTarget,
+    wifiDetails,
     isChecking,
     statusMessage,
   ];

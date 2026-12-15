@@ -13,6 +13,7 @@ import '../lottie/lottie.dart';
 import '../permission_handler/permission_handler.dart';
 import '../slang/slang.dart';
 import '../top_snackbar_flutter/top_snackbar_flutter.dart';
+import '../url_launcher/url_launcher.dart';
 import '../webview_flutter/webview_flutter.dart';
 
 part 'app_routes.gr.dart';
@@ -37,5 +38,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: TopSnackBarRoute.page),
     AutoRoute(page: ImageCropRoute.page),
     AutoRoute(page: LottieRoute.page),
+    AutoRoute(page: UrlLauncherRoute.page),
   ];
 }
