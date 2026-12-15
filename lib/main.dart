@@ -5,6 +5,7 @@ import 'app.dart';
 import 'flutter_package.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = const AppBlocObserver();
   await setupServiceLocator();
   runApp(const FlutterPackageApp());
