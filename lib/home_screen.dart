@@ -178,6 +178,22 @@ class _HomeScreenState extends State<HomeScreen> {
       category: _DemoCategory.device,
       route: NotificationRoute(),
     ),
+    _PackageDemoItem(
+      title: 'flutter_secure_storage',
+      subtitle: 'Encrypted key-value storage CRUD demo',
+      icon: Icons.enhanced_encryption_outlined,
+      accentColor: Colors.teal,
+      category: _DemoCategory.storage,
+      route: SecureStorageRoute(),
+    ),
+    _PackageDemoItem(
+      title: 'local_auth',
+      subtitle: 'Fingerprint, Face ID & device PIN check',
+      icon: Icons.fingerprint,
+      accentColor: Colors.indigoAccent,
+      category: _DemoCategory.device,
+      route: LocalAuthRoute(),
+    ),
   ];
 
   @override

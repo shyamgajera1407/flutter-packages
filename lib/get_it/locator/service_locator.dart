@@ -5,8 +5,10 @@ import '../../device_info_plus/device_info_plus.dart';
 import '../../dio/dio.dart';
 import '../../firebase/firebase.dart';
 import '../../flutter_bloc/flutter_bloc.dart';
+import '../../flutter_secure_storage/flutter_secure_storage.dart';
 import '../../hive_ce/hive_ce.dart';
 import '../../image_cropper/image_cropper.dart';
+import '../../local_auth/local_auth.dart';
 import '../../notification/notification.dart';
 import '../../permission_handler/permission_handler.dart';
 import '../../routes/app_routes.dart';
@@ -111,6 +113,26 @@ Future<void> setupServiceLocator({TaskRepository? taskRepository}) async {
   if (!sl.isRegistered<NotificationCubit>()) {
     sl.registerFactory<NotificationCubit>(
       () => NotificationCubit(service: sl<LocalNotificationService>()),
+    );
+  }
+
+  if (!sl.isRegistered<SecureStorageService>()) {
+    sl.registerLazySingleton<SecureStorageService>(SecureStorageService.new);
+  }
+
+  if (!sl.isRegistered<SecureStorageCubit>()) {
+    sl.registerFactory<SecureStorageCubit>(
+      () => SecureStorageCubit(service: sl<SecureStorageService>()),
+    );
+  }
+
+  if (!sl.isRegistered<LocalAuthService>()) {
+    sl.registerLazySingleton<LocalAuthService>(LocalAuthService.new);
+  }
+
+  if (!sl.isRegistered<LocalAuthCubit>()) {
+    sl.registerFactory<LocalAuthCubit>(
+      () => LocalAuthCubit(service: sl<LocalAuthService>()),
     );
   }
 }

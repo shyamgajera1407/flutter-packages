@@ -5,10 +5,12 @@ import '../device_info_plus/device_info_plus.dart';
 import '../dio/dio.dart';
 import '../firebase/firebase.dart';
 import '../flutter_bloc/flutter_bloc.dart';
+import '../flutter_secure_storage/flutter_secure_storage.dart';
 import '../flutter_spinkit/flutter_spinkit.dart';
 import '../hive_ce/hive_ce.dart';
 import '../home_screen.dart';
 import '../image_cropper/image_cropper.dart';
+import '../local_auth/local_auth.dart';
 import '../lottie/lottie.dart';
 import '../notification/notification.dart';
 import '../permission_handler/permission_handler.dart';
@@ -41,5 +43,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: LottieRoute.page),
     AutoRoute(page: UrlLauncherRoute.page),
     AutoRoute(page: NotificationRoute.page),
+    AutoRoute(page: SecureStorageRoute.page),
+    AutoRoute(page: LocalAuthRoute.page),
   ];
 }

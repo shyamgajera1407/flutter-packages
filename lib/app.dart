@@ -43,6 +43,12 @@ class FlutterPackageApp extends StatelessWidget {
           BlocProvider<NotificationCubit>(
             create: (_) => sl<NotificationCubit>(),
           ),
+          BlocProvider<SecureStorageCubit>(
+            create: (_) => sl<SecureStorageCubit>(),
+          ),
+          BlocProvider<LocalAuthCubit>(
+            create: (_) => sl<LocalAuthCubit>(),
+          ),
         ],
         child: BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, themeMode) {
