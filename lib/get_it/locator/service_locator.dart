@@ -7,6 +7,7 @@ import '../../firebase/firebase.dart';
 import '../../flutter_bloc/flutter_bloc.dart';
 import '../../hive_ce/hive_ce.dart';
 import '../../image_cropper/image_cropper.dart';
+import '../../notification/notification.dart';
 import '../../permission_handler/permission_handler.dart';
 import '../../routes/app_routes.dart';
 import '../../url_launcher/url_launcher.dart';
@@ -99,6 +100,18 @@ Future<void> setupServiceLocator({TaskRepository? taskRepository}) async {
 
   if (!sl.isRegistered<UrlLauncherCubit>()) {
     sl.registerFactory<UrlLauncherCubit>(UrlLauncherCubit.new);
+  }
+
+  if (!sl.isRegistered<LocalNotificationService>()) {
+    sl.registerLazySingleton<LocalNotificationService>(
+      LocalNotificationService.new,
+    );
+  }
+
+  if (!sl.isRegistered<NotificationCubit>()) {
+    sl.registerFactory<NotificationCubit>(
+      () => NotificationCubit(service: sl<LocalNotificationService>()),
+    );
   }
 }
 

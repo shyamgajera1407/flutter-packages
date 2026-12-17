@@ -10,6 +10,7 @@ import '../hive_ce/hive_ce.dart';
 import '../home_screen.dart';
 import '../image_cropper/image_cropper.dart';
 import '../lottie/lottie.dart';
+import '../notification/notification.dart';
 import '../permission_handler/permission_handler.dart';
 import '../slang/slang.dart';
 import '../top_snackbar_flutter/top_snackbar_flutter.dart';
@@ -39,5 +40,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: ImageCropRoute.page),
     AutoRoute(page: LottieRoute.page),
     AutoRoute(page: UrlLauncherRoute.page),
+    AutoRoute(page: NotificationRoute.page),
   ];
 }

@@ -139,6 +139,22 @@ class LottieRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [NotificationPage]
+class NotificationRoute extends PageRouteInfo<void> {
+  const NotificationRoute({List<PageRouteInfo>? children})
+    : super(NotificationRoute.name, initialChildren: children);
+
+  static const String name = 'NotificationRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const NotificationPage();
+    },
+  );
+}
+
+/// generated route for
 /// [PermissionPage]
 class PermissionRoute extends PageRouteInfo<void> {
   const PermissionRoute({List<PageRouteInfo>? children})

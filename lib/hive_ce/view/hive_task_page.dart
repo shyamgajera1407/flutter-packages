@@ -38,6 +38,7 @@ class _HiveTaskPageState extends State<HiveTaskPage> {
     final text = _titleController.text.trim();
     if (text.isEmpty) return;
     await context.read<HiveTaskCubit>().addTask(text);
+    if (!mounted) return;
     _titleController.clear();
   }
 
