@@ -1,5 +1,5 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'flutter_package.dart';
@@ -177,6 +177,30 @@ class _HomeScreenState extends State<HomeScreen> {
       accentColor: Colors.redAccent,
       category: _DemoCategory.device,
       route: NotificationRoute(),
+    ),
+    _PackageDemoItem(
+      title: 'flutter_secure_storage',
+      subtitle: 'Encrypted key-value storage CRUD demo',
+      icon: Icons.enhanced_encryption_outlined,
+      accentColor: Colors.teal,
+      category: _DemoCategory.storage,
+      route: SecureStorageRoute(),
+    ),
+    _PackageDemoItem(
+      title: 'local_auth',
+      subtitle: 'Fingerprint, Face ID & device PIN check',
+      icon: Icons.fingerprint,
+      accentColor: Colors.indigoAccent,
+      category: _DemoCategory.device,
+      route: LocalAuthRoute(),
+    ),
+    _PackageDemoItem(
+      title: 'pinput',
+      subtitle: '3 OTP box designs (Outline, Card & Underline)',
+      icon: Icons.pin_outlined,
+      accentColor: Colors.deepOrange,
+      category: _DemoCategory.ui,
+      route: PinputRoute(),
     ),
   ];
 

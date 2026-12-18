@@ -4,12 +4,13 @@ import 'dart:typed_data';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_package/app.dart';
 import 'package:flutter_package/flutter_package.dart';
 import 'package:flutter_package/home_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -743,6 +744,146 @@ void main() {
       await tester.tap(find.text('Clear All Notifications'));
       await tester.pumpAndSettle();
       expect(find.text('Cleared all notifications.'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+
+  group('flutter_secure_storage', () {
+    testWidgets('saves, displays, and deletes encrypted key-value pairs', (
+      tester,
+    ) async {
+      final store = <String, String>{};
+      final cubit = SecureStorageCubit(
+        readAllFn: () async => Map<String, String>.from(store),
+        writeFn: ({required String key, required String value}) async {
+          store[key] = value;
+        },
+        deleteFn: ({required String key}) async {
+          store.remove(key);
+        },
+        deleteAllFn: () async {
+          store.clear();
+        },
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<SecureStorageCubit>.value(
+            value: cubit,
+            child: const SecureStoragePage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Key'),
+        'api_token',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Secret Value'),
+        'secret_123',
+      );
+      await tester.tap(find.text('Save Securely'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('api_token'), findsOneWidget);
+      expect(find.text('secret_123'), findsOneWidget);
+      expect(find.text('Stored Keys (1)'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Delete api_token'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Stored Keys (0)'), findsOneWidget);
+      expect(find.text('No encrypted entries stored yet.'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+
+  group('local_auth', () {
+    testWidgets('checks biometric capabilities and authenticates', (
+      tester,
+    ) async {
+      final cubit = LocalAuthCubit(
+        isDeviceSupportedFn: () async => true,
+        canCheckBiometricsFn: () async => true,
+        getAvailableBiometricsFn: () async => [BiometricType.fingerprint],
+        authenticateFn: ({
+          required String localizedReason,
+          bool biometricOnly = false,
+        }) async => true,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<LocalAuthCubit>.value(
+            value: cubit,
+            child: const LocalAuthPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Locked'), findsOneWidget);
+      expect(find.text('Yes'), findsNWidgets(2));
+      expect(find.text('Fingerprint'), findsOneWidget);
+
+      await tester.tap(find.text('Authenticate'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Unlocked'), findsOneWidget);
+      expect(find.text('Authentication succeeded.'), findsOneWidget);
+
+      await tester.tap(find.text('Lock'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Locked'), findsOneWidget);
+
+      await cubit.close();
+    });
+  });
+
+  group('pinput', () {
+    testWidgets('renders 3 OTP box designs and verifies demo OTP', (
+      tester,
+    ) async {
+      final cubit = PinputCubit();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<PinputCubit>.value(
+            value: cubit,
+            child: const PinputPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('1. Rounded Outline'), findsOneWidget);
+      expect(find.text('2. Soft Elevated Card'), findsOneWidget);
+      expect(find.text('3. Minimalist Underline'), findsOneWidget);
+      expect(find.byKey(const Key('pinput_rounded')), findsOneWidget);
+      expect(find.byKey(const Key('pinput_filled')), findsOneWidget);
+      expect(find.byKey(const Key('pinput_underline')), findsOneWidget);
+
+      await tester.tap(find.text('Fill 1234'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Verified'), findsWidgets);
+      expect(find.text('Entered: 1234'), findsWidgets);
+
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+
+      expect(find.text('3. Minimalist Underline'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Clear all OTP fields'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Verified'), findsNothing);
+      expect(find.text('Entered: —'), findsWidgets);
 
       await cubit.close();
     });

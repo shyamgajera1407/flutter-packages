@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'flutter_package.dart';
@@ -42,6 +42,15 @@ class FlutterPackageApp extends StatelessWidget {
           ),
           BlocProvider<NotificationCubit>(
             create: (_) => sl<NotificationCubit>(),
+          ),
+          BlocProvider<SecureStorageCubit>(
+            create: (_) => sl<SecureStorageCubit>(),
+          ),
+          BlocProvider<LocalAuthCubit>(
+            create: (_) => sl<LocalAuthCubit>(),
+          ),
+          BlocProvider<PinputCubit>(
+            create: (_) => sl<PinputCubit>(),
           ),
         ],
         child: BlocBuilder<ThemeCubit, ThemeMode>(

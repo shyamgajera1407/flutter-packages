@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Home screen for the Admin app.
 class HomeScreen extends StatelessWidget {

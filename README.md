@@ -72,6 +72,12 @@ lib/
 │       │   └── counter_state.dart
 │       ├── theme_cubit/theme_cubit.dart
 │       └── view/counter_cubit_view.dart
+├── flutter_secure_storage/
+│   ├── README.md                     # Overview of encrypted key-value storage
+│   ├── flutter_secure_storage.dart   # Module barrel export
+│   ├── cubit/                        # SecureStorageCubit & SecureStorageState
+│   ├── service/                      # SecureStorageService wrapper
+│   └── view/secure_storage_page.dart # Encrypted key-value CRUD UI
 ├── flutter_spinkit/
 │   ├── README.md                     # Overview of 5 flutter_spinkit loaders
 │   ├── flutter_spinkit.dart          # Module barrel export
@@ -99,15 +105,33 @@ lib/
 │   ├── README.md                     # Overview & Flutter usage guide (docs only)
 │   ├── ANDROID.md                    # Google Play Billing setup & testing
 │   └── IOS.md                        # Apple StoreKit setup & testing
-└── lottie/
-    ├── README.md                     # Overview of lottie local JSON animation
-    ├── lottie.dart                   # Module barrel export
-    └── view/lottie_page.dart         # AnimationController + playback controls
-└── permission_handler/
-    ├── README.md                     # Overview of Camera & Gallery permissions
-    ├── permission_handler.dart       # Module barrel export
-    ├── cubit/                        # PermissionCubit & PermissionState
-    └── view/permission_page.dart     # Camera & Gallery permission request UI
+├── local_auth/
+│   ├── README.md                     # Overview of biometric & device PIN auth
+│   ├── local_auth.dart               # Module barrel export
+│   ├── cubit/                        # LocalAuthCubit & LocalAuthState
+│   ├── service/                      # LocalAuthService wrapper
+│   └── view/local_auth_page.dart     # Biometric / PIN authentication UI
+├── lottie/
+│   ├── README.md                     # Overview of lottie local JSON animation
+│   ├── lottie.dart                   # Module barrel export
+│   └── view/lottie_page.dart         # AnimationController + playback controls
+├── notification/
+│   ├── README.md                     # Overview of flutter_local_notifications
+│   ├── ONESIGNAL.md                  # OneSignal push notification setup guide
+│   ├── notification.dart             # Module barrel export
+│   ├── cubit/                        # NotificationCubit & NotificationState
+│   ├── service/                      # LocalNotificationService wrapper
+│   └── view/notification_page.dart   # Local notification trigger & OneSignal guide UI
+├── permission_handler/
+│   ├── README.md                     # Overview of Camera & Gallery permissions
+│   ├── permission_handler.dart       # Module barrel export
+│   ├── cubit/                        # PermissionCubit & PermissionState
+│   └── view/permission_page.dart     # Camera & Gallery permission request UI
+├── pinput/
+│   ├── README.md                     # Overview of pinput OTP input designs
+│   ├── pinput.dart                   # Module barrel export
+│   ├── cubit/                        # PinputCubit & PinputState
+│   └── view/pinput_page.dart         # Outline, Card & Underline OTP box demos
 └── routes/
     ├── README.md                     # Overview of auto_route navigation
     ├── app_routes.dart               # AppRouter (@AutoRouterConfig) & route table
@@ -148,18 +172,31 @@ lib/
 - [flutter_bloc/README.md](lib/flutter_bloc/README.md) — `flutter_bloc` module overview
 - [flutter_bloc/bloc/README.md](lib/flutter_bloc/bloc/README.md) — `TaskBloc` MVVM flow
 - [flutter_bloc/cubit/README.md](lib/flutter_bloc/cubit/README.md) — `CounterCubit` & `ThemeCubit` MVVM flow
+- [flutter_secure_storage/README.md](lib/flutter_secure_storage/README.md) — `flutter_secure_storage` encrypted key-value CRUD
 - [flutter_spinkit/README.md](lib/flutter_spinkit/README.md) — `flutter_spinkit` 5 loading animations
 - [get_it/README.md](lib/get_it/README.md) — `get_it` dependency injection setup
 - [hive_ce/README.md](lib/hive_ce/README.md) — `hive_ce` local task CRUD (`id` + `title`)
 - [image_cropper/README.md](lib/image_cropper/README.md) — `image_cropper` pick, crop & save image
 - [in_app_purchase/README.md](lib/in_app_purchase/README.md) — `in_app_purchase` Android ([ANDROID.md](lib/in_app_purchase/ANDROID.md)) & iOS ([IOS.md](lib/in_app_purchase/IOS.md)) guides (docs only)
+- [local_auth/README.md](lib/local_auth/README.md) — `local_auth` biometric & device PIN authentication
 - [lottie/README.md](lib/lottie/README.md) — `lottie` local JSON animation demo
+- [notification/README.md](lib/notification/README.md) — `flutter_local_notifications` + [ONESIGNAL.md](lib/notification/ONESIGNAL.md)
 - [permission_handler/README.md](lib/permission_handler/README.md) — `permission_handler` Camera & Gallery permissions
+- [pinput/README.md](lib/pinput/README.md) — `pinput` 3 OTP input designs
 - [routes/README.md](lib/routes/README.md) — `auto_route` centralized navigation
 - [slang/README.md](lib/slang/README.md) — `slang` English, Gujarati & Hindi translations
 - [top_snackbar_flutter/README.md](lib/top_snackbar_flutter/README.md) — `top_snackbar_flutter` top snackbar demo
 - [url_launcher/README.md](lib/url_launcher/README.md) — `url_launcher` email, phone, SMS & external apps
 - [webview_flutter/README.md](lib/webview_flutter/README.md) — `webview_flutter` search & browser module
+
+## Important Setup & Package Notices
+
+- **Flutter 3.47+ / `material_ui`**: Material widgets are imported from `package:material_ui/material_ui.dart` (declared in `pubspec.yaml` and the `melos_apps/*` workspace packages).
+- **`firebase` (`firebase_auth` & `cloud_firestore`)**: Runs in offline demo mode by default. To connect a live Firebase project, run `flutterfire configure`, call `Firebase.initializeApp()` in `lib/main.dart`, and pass `useLiveFirebase: true`.
+- **`local_auth`**: Android `MainActivity` extends `FlutterFragmentActivity` and `AndroidManifest.xml` declares `USE_BIOMETRIC`; iOS `Info.plist` includes `NSFaceIDUsageDescription`.
+- **`image_cropper`**: `AndroidManifest.xml` registers `com.yalantis.ucrop.UCropActivity`.
+- **`flutter_local_notifications`**: Android enables `coreLibraryDesugaring` (`desugar_jdk_libs`) in `android/app/build.gradle.kts` (`minSdk >= 24`) and `POST_NOTIFICATIONS` in `AndroidManifest.xml`.
+- **Docs-only modules**: `lib/envied/` and `lib/in_app_purchase/` are documentation/setup guides only and are not added as runtime dependencies in `pubspec.yaml`.
 
 ## Run & Test
 
