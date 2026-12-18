@@ -15,6 +15,7 @@ export 'local_auth/local_auth.dart';
 export 'lottie/lottie.dart';
 export 'notification/notification.dart';
 export 'permission_handler/permission_handler.dart';
+export 'pinput/pinput.dart';
 export 'routes/app_routes.dart';
 export 'slang/slang.dart';
 export 'top_snackbar_flutter/top_snackbar_flutter.dart';

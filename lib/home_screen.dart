@@ -194,6 +194,14 @@ class _HomeScreenState extends State<HomeScreen> {
       category: _DemoCategory.device,
       route: LocalAuthRoute(),
     ),
+    _PackageDemoItem(
+      title: 'pinput',
+      subtitle: '3 OTP box designs (Outline, Card & Underline)',
+      icon: Icons.pin_outlined,
+      accentColor: Colors.deepOrange,
+      category: _DemoCategory.ui,
+      route: PinputRoute(),
+    ),
   ];
 
   @override

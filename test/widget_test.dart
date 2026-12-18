@@ -844,4 +844,48 @@ void main() {
       await cubit.close();
     });
   });
+
+  group('pinput', () {
+    testWidgets('renders 3 OTP box designs and verifies demo OTP', (
+      tester,
+    ) async {
+      final cubit = PinputCubit();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider<PinputCubit>.value(
+            value: cubit,
+            child: const PinputPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('1. Rounded Outline'), findsOneWidget);
+      expect(find.text('2. Soft Elevated Card'), findsOneWidget);
+      expect(find.text('3. Minimalist Underline'), findsOneWidget);
+      expect(find.byKey(const Key('pinput_rounded')), findsOneWidget);
+      expect(find.byKey(const Key('pinput_filled')), findsOneWidget);
+      expect(find.byKey(const Key('pinput_underline')), findsOneWidget);
+
+      await tester.tap(find.text('Fill 1234'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Verified'), findsWidgets);
+      expect(find.text('Entered: 1234'), findsWidgets);
+
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+
+      expect(find.text('3. Minimalist Underline'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Clear all OTP fields'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Verified'), findsNothing);
+      expect(find.text('Entered: —'), findsWidgets);
+
+      await cubit.close();
+    });
+  });
 }

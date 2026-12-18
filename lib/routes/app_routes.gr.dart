@@ -187,6 +187,22 @@ class PermissionRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [PinputPage]
+class PinputRoute extends PageRouteInfo<void> {
+  const PinputRoute({List<PageRouteInfo>? children})
+    : super(PinputRoute.name, initialChildren: children);
+
+  static const String name = 'PinputRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const PinputPage();
+    },
+  );
+}
+
+/// generated route for
 /// [SecureStoragePage]
 class SecureStorageRoute extends PageRouteInfo<void> {
   const SecureStorageRoute({List<PageRouteInfo>? children})

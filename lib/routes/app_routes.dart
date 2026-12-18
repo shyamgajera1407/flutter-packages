@@ -14,6 +14,7 @@ import '../local_auth/local_auth.dart';
 import '../lottie/lottie.dart';
 import '../notification/notification.dart';
 import '../permission_handler/permission_handler.dart';
+import '../pinput/pinput.dart';
 import '../slang/slang.dart';
 import '../top_snackbar_flutter/top_snackbar_flutter.dart';
 import '../url_launcher/url_launcher.dart';
@@ -45,5 +46,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: NotificationRoute.page),
     AutoRoute(page: SecureStorageRoute.page),
     AutoRoute(page: LocalAuthRoute.page),
+    AutoRoute(page: PinputRoute.page),
   ];
 }

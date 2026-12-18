@@ -11,6 +11,7 @@ import '../../image_cropper/image_cropper.dart';
 import '../../local_auth/local_auth.dart';
 import '../../notification/notification.dart';
 import '../../permission_handler/permission_handler.dart';
+import '../../pinput/pinput.dart';
 import '../../routes/app_routes.dart';
 import '../../url_launcher/url_launcher.dart';
 import '../../webview_flutter/webview_flutter.dart';
@@ -134,6 +135,10 @@ Future<void> setupServiceLocator({TaskRepository? taskRepository}) async {
     sl.registerFactory<LocalAuthCubit>(
       () => LocalAuthCubit(service: sl<LocalAuthService>()),
     );
+  }
+
+  if (!sl.isRegistered<PinputCubit>()) {
+    sl.registerFactory<PinputCubit>(PinputCubit.new);
   }
 }
 

@@ -49,6 +49,9 @@ class FlutterPackageApp extends StatelessWidget {
           BlocProvider<LocalAuthCubit>(
             create: (_) => sl<LocalAuthCubit>(),
           ),
+          BlocProvider<PinputCubit>(
+            create: (_) => sl<PinputCubit>(),
+          ),
         ],
         child: BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, themeMode) {

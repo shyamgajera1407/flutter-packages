@@ -34,6 +34,7 @@ dependencies:
   lottie: ^3.8.2
   network_info_plus: ^8.2.2
   permission_handler: ^13.1.1
+  pinput: ^7.0.0
   pretty_dio_logger: ^1.4.0
   slang: ^4.19.4
   slang_flutter: ^4.19.0
