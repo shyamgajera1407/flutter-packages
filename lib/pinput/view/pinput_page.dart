@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:material_ui/material_ui.dart' as mui;
+import 'package:material_ui/material_ui.dart';
 import 'package:pinput/pinput.dart';
 
 import '../cubit/pinput_cubit.dart';
@@ -400,9 +399,9 @@ class _OtpDesignCard extends StatelessWidget {
             Center(
               child: Localizations.override(
                 context: context,
-                delegates: const [mui.DefaultMaterialLocalizations.delegate],
-                child: mui.Material(
-                  type: mui.MaterialType.transparency,
+                delegates: const [DefaultMaterialLocalizations.delegate],
+                child: Material(
+                  type: MaterialType.transparency,
                   child: child,
                 ),
               ),
