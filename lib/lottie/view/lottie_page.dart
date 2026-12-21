@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:lottie/lottie.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays a local Lottie JSON animation with Play/Pause, Repeat & Speed controls.
 @RoutePage()

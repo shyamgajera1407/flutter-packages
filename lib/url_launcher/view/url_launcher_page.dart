@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../cubit/url_launcher_cubit.dart';
 import '../cubit/url_launcher_state.dart';

@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _SpinKitDemo {
   const _SpinKitDemo({
